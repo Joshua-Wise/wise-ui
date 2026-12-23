@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 *.tgz
 .env
+html/example.css
+html/basecoat.min.js
+html/sidebar.min.js
