@@ -1,0 +1,312 @@
+<!doctype html>
+<!--
+  wise-ui without React: Dashboard.
+  Every piece from the README on one page. To view it, build the stylesheet
+  from a project that has tailwindcss, @tailwindcss/cli and basecoat-css, with
+  an input file of:
+
+    @import "tailwindcss";
+    @import "basecoat-css";
+    @import "wise-ui/theme.css";
+    @import "wise-ui/html/shell.css";
+    @source "path/to/wise-ui/html";
+
+  then write it to html/example.css and copy basecoat.min.js and sidebar.min.js
+  from basecoat-css/dist/js next to this file.
+-->
+<html lang="en" data-theme-key="example-theme" data-default-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Example App</title>
+  <script>(function(){var d=document.documentElement,k=d.getAttribute('data-theme-key')||'theme',m=['light','dark','system'],t;try{t=localStorage.getItem(k)}catch(e){}if(m.indexOf(t)<0)t=d.getAttribute('data-default-theme');if(m.indexOf(t)<0)t='system';if(t==='system')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.toggle('dark',t==='dark')})();</script>
+  <link rel="stylesheet" href="example.css">
+  <script src="basecoat.min.js" defer></script>
+  <script src="sidebar.min.js" defer></script>
+  <script src="wise-ui.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar wise-sidebar" id="app-sidebar" data-side="left" aria-hidden="false">
+    <nav aria-label="Main">
+      <header>
+        <a href="#" class="wise-brand">
+          <span class="wise-brand-mark size-8"><svg class="size-5" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+          <span class="grid">
+            <span class="wise-brand-name">Example App</span>
+            <span class="wise-brand-tagline">Admin</span>
+          </span>
+        </a>
+      </header>
+      <section>
+        <div role="group" aria-labelledby="nav-main">
+          <h3 id="nav-main">Main</h3>
+          <ul>
+            <li><a href="#" aria-current="page"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg><span>Dashboard</span></a></li>
+            <li><a href="#"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>Activity</span></a></li>
+          </ul>
+        </div>
+        <div role="group" aria-labelledby="nav-admin">
+          <h3 id="nav-admin">Admin</h3>
+          <ul>
+            <li><a href="#"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><span>Users</span></a></li>
+            <li><a href="#"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg><span>Settings</span></a></li>
+          </ul>
+        </div>
+      </section>
+      <footer>
+        <details class="wise-menu w-full" data-menu>
+          <summary class="wise-user" aria-label="Account menu for Alex Rivera">
+            <span class="wise-avatar size-8">AR</span>
+            <span class="flex-1 truncate text-left">Alex Rivera</span>
+            <svg class="size-4 opacity-60" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg>
+          </summary>
+          <div class="wise-menu-panel" data-side="top" data-align="start" role="menu">
+            <div data-label><strong>Alex Rivera</strong><br>alex@example.com</div>
+            <hr>
+            <a href="example-sign-in.html" role="menuitem"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg>Sign out</a>
+          </div>
+        </details>
+      </footer>
+    </nav>
+  </aside>
+
+  <div>
+    <header class="wise-header">
+      <button type="button" class="btn" data-variant="ghost" data-size="icon"
+              data-sidebar-toggle aria-controls="app-sidebar" aria-label="Toggle sidebar"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></button>
+      <span class="wise-header-title">Example App</span>
+      <div class="wise-header-actions">
+        <details class="wise-menu" data-menu>
+          <summary class="btn" data-variant="ghost" data-size="icon" aria-label="Theme">
+            <svg class="dark:hidden" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="hidden dark:block" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+          </summary>
+          <div class="wise-menu-panel" role="menu">
+            <button type="button" role="menuitemradio" data-theme-option="light"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>Light</button>
+            <button type="button" role="menuitemradio" data-theme-option="dark"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>Dark</button>
+            <button type="button" role="menuitemradio" data-theme-option="system"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg>System</button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main class="wise-page">
+      <div class="wise-page-header flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Servers and their state, refreshed every minute.</p>
+        </div>
+        <button type="button" class="btn"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M5 12h14" /><path d="M12 5v14" /></svg>Add server</button>
+      </div>
+
+      <div class="grid gap-6">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="card"><section><p class="text-sm text-muted-foreground">Servers</p><p class="text-3xl font-semibold">5</p></section></div>
+        <div class="card"><section><p class="text-sm text-muted-foreground">Healthy</p><p class="text-3xl font-semibold">2</p></section></div>
+        <div class="card"><section><p class="text-sm text-muted-foreground">Need attention</p><p class="text-3xl font-semibold">3</p></section></div>
+      </div>
+
+      <section class="wise-section-card">
+        <header>
+          <div>
+            <h2>Servers</h2>
+            <p>Status is what it means, never a color name.</p>
+          </div>
+        </header>
+        <table class="table">
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="font-medium">app-01</td>
+              <td class="text-muted-foreground">Web</td>
+              <td><span class="wise-status" data-status="success">Running</span></td>
+            </tr>
+            <tr>
+              <td class="font-medium">app-02</td>
+              <td class="text-muted-foreground">Web</td>
+              <td><span class="wise-status" data-status="success">Running</span></td>
+            </tr>
+            <tr>
+              <td class="font-medium">db-01</td>
+              <td class="text-muted-foreground">Database</td>
+              <td><span class="wise-status" data-status="warning">Disk 85%</span></td>
+            </tr>
+            <tr>
+              <td class="font-medium">backup-01</td>
+              <td class="text-muted-foreground">Storage</td>
+              <td><span class="wise-status" data-status="destructive">Offline</span></td>
+            </tr>
+            <tr>
+              <td class="font-medium">build-01</td>
+              <td class="text-muted-foreground">CI</td>
+              <td><span class="wise-status" data-status="info">Updating</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="card">
+          <header><h2>Settings</h2><p>Basecoat form controls on the shared tokens.</p></header>
+          <section class="grid gap-4">
+            <label class="grid gap-2"><span class="label">Display name</span><input class="input" value="Example App"></label>
+            <label class="flex items-center justify-between gap-2"><span class="label">Email alerts</span><input class="input" type="checkbox" role="switch" checked></label>
+          </section>
+          <footer class="flex justify-end gap-2"><button class="btn" data-variant="outline">Cancel</button><button class="btn">Save</button></footer>
+        </div>
+        <div class="grid content-start gap-4">
+          <div class="alert"><h2>Maintenance window</h2><section>Backups pause from 2:00 to 3:00.</section></div>
+          <div class="alert" data-variant="destructive"><h2>backup-01 is offline</h2><section>Last seen 14 minutes ago.</section></div>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn">Primary</button>
+            <button class="btn" data-variant="secondary">Secondary</button>
+            <button class="btn" data-variant="outline">Outline</button>
+            <button class="btn" data-variant="ghost">Ghost</button>
+            <button class="btn" data-variant="destructive">Delete</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

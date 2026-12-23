@@ -1,7 +1,8 @@
 # wise-ui
 
 A shared look for admin dashboards: colors, app frame, sign-in page and
-[shadcn/ui](https://ui.shadcn.com) components, for React 19 and Tailwind 4.
+[shadcn/ui](https://ui.shadcn.com) components, for React 19 and Tailwind 4,
+with a plain-HTML version for server-rendered apps.
 Light and dark, one accent color per app. First used by
 [Doris](https://github.com/Joshua-Wise/doris-dhcp).
 
@@ -11,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.1.0"
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.2.0"
 }
 ```
 
@@ -139,23 +140,183 @@ shows a white box on dark pages. It needs a `GoogleOAuthProvider` above it.
 
 ## Apps without React
 
-`theme.css` works on its own, for Jinja and other server-rendered apps:
+For server-rendered apps (Jinja, Go templates, Fastify + HTMX). The `html/`
+folder has the same frame and sign-in screen as plain CSS classes and two small
+scripts, on top of [Basecoat](https://basecoatui.com) (shadcn styles for plain
+HTML, MIT). [`html/example.html`](html/example.html) and [`example-sign-in.html`](html/example-sign-in.html) show every piece.
+
+### Install
+
+Pin a tag, and add Tailwind and Basecoat:
+
+```json
+"devDependencies": {
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.2.0",
+  "basecoat-css": "^1.5.1",
+  "tailwindcss": "^4.3.5",
+  "@tailwindcss/cli": "^4.3.5"
+}
+```
+
+The app's stylesheet, built with
+`tailwindcss -i src/styles.css -o public/app.css --minify`:
+
+```css
+@import "tailwindcss";
+@import "basecoat-css";
+@import "wise-ui/theme.css";
+@import "wise-ui/html/shell.css";
+@source "./";  /* your templates */
+
+:root {
+  --brand: oklch(0.541 0.247 293.009);      /* light background */
+  --brand-dark: oklch(0.606 0.25 292.717);  /* dark background */
+}
+```
+
+No `@source` for wise-ui is needed: `shell.css` uses only its own classes.
+
+Copy these into the app's static folder at build time:
+`node_modules/basecoat-css/dist/js/basecoat.min.js`,
+`node_modules/basecoat-css/dist/js/sidebar.min.js` and
+`node_modules/wise-ui/html/wise-ui.js`.
+
+### Theme
+
+Inline `html/theme-boot.js` in `<head>`, before the stylesheet, so the page
+never flashes the wrong theme. It reads the saved choice (`light`, `dark` or
+`system`) and sets the `dark` class. With a CSP, allow it by hash rather than
+`unsafe-inline`:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.1.0/theme.css
+script-src 'self' 'sha256-1HlB3J/79FIryJlmE6TKTK0gjC/GtwCuYapYD8njDBE='
 ```
 
-- **With a Tailwind 4 build** (best): save the file in the app and
-  `@import "./theme.css";` after `tailwindcss` and
-  [Basecoat](https://basecoatui.com) (shadcn styles for plain HTML), which reads
-  the same variables.
-- **Linked directly in the page:** only the colors and radius load. Browsers
-  ignore the Tailwind parts, so there are no `bg-card` style classes, and body
-  colors have to come from your own CSS.
+The hash is for the file exactly as shipped (no trailing newline). If you paste
+it into a template, compute the hash from what you serve, and add a test that
+the two match.
 
-Set `--brand`, `--brand-dark` and optionally `--brand-foreground` on `:root`,
-after `theme.css`. Set the `dark` class in a small inline script in `<head>` to
-avoid a flash. No app has used this path yet.
+`<html>` configures both scripts:
+
+```html
+<html lang="en" data-theme-key="myapp-theme" data-default-theme="system">
+<head>
+  <script>/* contents of wise-ui/html/theme-boot.js */</script>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/basecoat.min.js" defer></script>
+  <script src="/static/sidebar.min.js" defer></script>
+  <script src="/static/wise-ui.js" defer></script>
+</head>
+```
+
+`data-theme-key` is the localStorage key (default `theme`); keep an existing
+key so people's choice carries over. `data-default-theme` applies until they
+pick one.
+
+### Frame
+
+Basecoat's sidebar plus `wise-*` classes. The element after the sidebar gets
+its margin.
+
+```html
+<aside class="sidebar wise-sidebar" id="app-sidebar" data-side="left" aria-hidden="false">
+  <nav aria-label="Main">
+    <header>
+      <a href="/" class="wise-brand">
+        <span class="wise-brand-mark size-8"><svg><!-- Lucide icon --></svg></span>
+        <span><span class="wise-brand-name">Example App</span>
+              <span class="wise-brand-tagline">Admin</span></span>
+      </a>
+    </header>
+    <section>
+      <div role="group" aria-labelledby="nav-main">
+        <h3 id="nav-main">Main</h3>
+        <ul>
+          <li><a href="/" aria-current="page"><svg>…</svg><span>Dashboard</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <footer><!-- user menu --></footer>
+  </nav>
+</aside>
+<div>
+  <header class="wise-header">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon"
+            data-sidebar-toggle aria-controls="app-sidebar" aria-label="Toggle sidebar">…</button>
+    <span class="wise-header-title">Example App</span>
+    <div class="wise-header-actions"><!-- theme menu --></div>
+  </header>
+  <main class="wise-page">
+    <div class="wise-page-header">
+      <div><h1>Dashboard</h1><p>Optional description.</p></div>
+      <!-- optional actions, e.g. a button -->
+    </div>
+    …
+  </main>
+</div>
+```
+
+`data-sidebar-toggle` opens and closes the sidebar named by `aria-controls`.
+On phones the sidebar is a drawer, hidden until `sidebar.min.js` runs.
+
+| Class | React equivalent |
+| --- | --- |
+| `wise-sidebar`, `wise-brand*` | `AppSidebar` |
+| `wise-header` | `AppHeader` |
+| `wise-page`, `wise-page-header` | `PageLayout`, `PageHeader` |
+| `wise-section-card` | `SectionCard` |
+| `wise-status` + `data-status="success\|warning\|destructive\|info"` | `StatusBadge` |
+| `wise-user`, `wise-avatar` | `UserMenu` trigger |
+| `auth-layout wise-auth` and friends | `AuthLayout` |
+
+### Menus
+
+`<details>` opens and closes without a script. `wise-ui.js` adds the rest:
+it closes on an outside click, on Escape (focus goes back to the button) and
+after a pick, and opening one menu closes the others.
+
+```html
+<details class="wise-menu" data-menu>
+  <summary class="btn" data-variant="ghost" data-size="icon" aria-label="Theme">…</summary>
+  <div class="wise-menu-panel" role="menu">
+    <button type="button" role="menuitemradio" data-theme-option="light">Light</button>
+    <button type="button" role="menuitemradio" data-theme-option="dark">Dark</button>
+    <button type="button" role="menuitemradio" data-theme-option="system">System</button>
+  </div>
+</details>
+```
+
+`data-theme-option` buttons save the choice, set the `dark` class and
+`aria-checked`, and follow the system while the choice is `system`. Panels
+open below and to the left; `data-side="top"` and `data-align="start"` change
+that (the user menu at the foot of the sidebar uses `data-side="top"`).
+
+### Sign-in page
+
+```html
+<div class="auth-layout wise-auth">
+  <div class="auth-layout-card wise-auth-card">
+    <div class="auth-layout-icon wise-auth-mark"><svg>…</svg></div>
+    <h1>Example App</h1>
+    <p>Sign in to continue.</p>
+    <div class="wise-auth-body">
+      <a class="btn" data-variant="outline" data-size="lg" href="/auth/google">Sign in with Google</a>
+    </div>
+  </div>
+  <p class="wise-auth-footer">v1.0.0</p>
+</div>
+```
+
+### Only the colors
+
+`theme.css` also loads straight from a CDN, with no build:
+
+```
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.2.0/theme.css
+```
+
+Only the colors and radius load: browsers ignore the Tailwind parts, so there
+are no `bg-card` style classes, and body colors have to come from your own CSS.
 
 ## Changing it
 

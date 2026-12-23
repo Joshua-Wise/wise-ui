@@ -1,7 +1,7 @@
 {
   "name": "wise-ui",
-  "version": "0.1.0",
-  "description": "Shared theme, layout and sign-in page for admin dashboards: shadcn/ui, React 19, Tailwind 4",
+  "version": "0.2.0",
+  "description": "Shared theme, layout and sign-in page for admin dashboards: shadcn/ui and React 19, or plain HTML, on Tailwind 4",
   "license": "MIT",
   "author": "Joshua Wise",
   "repository": {
@@ -15,11 +15,13 @@
   ],
   "files": [
     "src",
+    "html",
     "theme.css",
     "CHANGELOG.md"
   ],
   "exports": {
     "./theme.css": "./theme.css",
+    "./html/*": "./html/*",
     "./config": "./src/config.js",
     "./auth/*": "./src/auth/*.jsx",
     "./layout/*": "./src/layout/*.jsx",
