@@ -247,7 +247,10 @@ its margin.
     <div class="wise-header-actions"><!-- theme menu --></div>
   </header>
   <main class="wise-page">
-    <div class="wise-page-header"><h1>Dashboard</h1><p>Optional description.</p></div>
+    <div class="wise-page-header">
+      <div><h1>Dashboard</h1><p>Optional description.</p></div>
+      <!-- optional actions, e.g. a button -->
+    </div>
     …
   </main>
 </div>
