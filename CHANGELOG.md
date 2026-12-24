@@ -3,6 +3,21 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.4.0 (2026-12-24)
+
+Apps without React no longer install React.
+
+- **Changed, React apps:** `react`, `react-dom`, `react-router-dom`,
+  `lucide-react`, `sonner`, `tw-animate-css`, `radix-ui`, `cmdk` and
+  `@tanstack/react-table` are now optional peer dependencies, so `npm install`
+  no longer adds them. `radix-ui`, `cmdk` and `@tanstack/react-table` used to
+  come with wise-ui; add `radix-ui` to the app, `cmdk` if it uses `CommandMenu`,
+  and `@tanstack/react-table` if it uses `DataTable`. The README lists the full
+  set. No component, prop, class or color changed.
+- Apps that use only `theme.css` and `html/` install about 80 fewer packages:
+  wise-ui now brings only `cn` and `class-variance-authority`.
+- `tailwindcss` is still a required peer dependency.
+
 ## 0.3.0 (2026-12-24)
 
 Additions asked for by the apps that moved to 0.2.0. Nothing was removed or

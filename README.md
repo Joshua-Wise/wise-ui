@@ -12,12 +12,31 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0"
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
+  "lucide-react": "^1.94.0",
+  "radix-ui": "^1.9.1",
+  "react": "^19.2.0",
+  "react-dom": "^19.2.0",
+  "react-router-dom": "^7.13.1",
+  "sonner": "^2.0.8"
+},
+"devDependencies": {
+  "tailwindcss": "^4.2.1",
+  "tw-animate-css": "^1.5.0"
 }
 ```
 
-`npm install` adds the peer dependencies too. `@react-oauth/google` is optional:
-install it only if you use the Google button.
+List the React packages in the app: since 0.4.0 they are optional peer
+dependencies, so `npm install` no longer adds them for you (apps without React
+then install none of them). Three more are needed only for one piece each:
+
+| Package | Needed for |
+| --- | --- |
+| `cmdk` | `CommandMenu`, `components/ui/command` |
+| `@tanstack/react-table` | `DataTable` |
+| `@react-oauth/google` | `GoogleSignInButton` |
+
+A missing one shows up as a build error naming the package.
 
 In the app's stylesheet (`src/index.css`):
 
@@ -157,11 +176,12 @@ HTML, MIT). [`html/example.html`](html/example.html) and [`example-sign-in.html`
 
 ### Install
 
-Pin a tag, and add Tailwind and Basecoat:
+Pin a tag, and add Tailwind and Basecoat. Nothing else is needed: React and the
+other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -399,7 +419,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.3.0/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.4.0/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
