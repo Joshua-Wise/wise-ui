@@ -12,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.1",
   "lucide-react": "^1.94.0",
   "radix-ui": "^1.9.1",
   "react": "^19.2.0",
@@ -181,7 +181,7 @@ other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.1",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -435,7 +435,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.4.0/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.4.1/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
