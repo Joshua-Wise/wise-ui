@@ -3,6 +3,12 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.4.1 (2026-12-24)
+
+- **Changed, plain HTML:** dialog titles are larger and bolder (`text-lg`,
+  semibold), the same as the React `DialogTitle`. Basecoat's default is small
+  and medium weight. Applies to `.dialog` and `.alert-dialog`; no markup changes.
+
 ## 0.4.0 (2026-12-24)
 
 Apps without React no longer install React. Also a chart color fix and

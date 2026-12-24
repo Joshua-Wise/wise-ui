@@ -264,6 +264,12 @@
     @apply bg-transparent text-foreground shadow-none after:opacity-100 dark:border-transparent dark:bg-transparent dark:text-foreground;
   }
 
+  /* Dialog titles, like the React DialogTitle. Basecoat's are text-sm, medium. */
+  :is(.dialog, .alert-dialog) > * > header > h2,
+  :is(.dialog, .alert-dialog) > * > [data-title] {
+    @apply text-lg leading-none font-semibold;
+  }
+
   .wise-google-mark {
     @apply size-4 shrink-0;
   }
