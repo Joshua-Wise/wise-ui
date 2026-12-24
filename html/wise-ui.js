@@ -1,7 +1,8 @@
 /*
- * wise-ui for server-rendered pages: the theme menu and <details> menus.
+ * wise-ui for server-rendered pages: the theme menu, <details> menus and
+ * dialogs.
  * Load it with `defer`. Pages work without it, except that the theme
- * choice can't change. See "Apps without React" in README.md.
+ * choice can't change and data-dialog-open buttons do nothing. See "Apps without React" in README.md.
  *
  * Theme. theme-boot.js, inlined in <head>, sets the `dark` class before
  * the first paint. This file handles the choice afterwards:
@@ -16,6 +17,11 @@
  *
  * Menus. A <details data-menu> closes when you click outside it, press
  * Escape, or pick an item inside it; opening one closes the others.
+ *
+ * Dialogs. <button data-dialog-open="ID"> opens the <dialog> with that id
+ * as a modal, and <button data-dialog-close> closes the one it is in. A
+ * <dialog closedby="any"> also closes on a click outside its box, in
+ * browsers that don't do that themselves yet.
  */
 (function () {
   'use strict'
@@ -70,6 +76,11 @@
       else if (dark.addListener) dark.addListener(follow)
     }
 
+    var pressed = null
+    document.addEventListener('mousedown', function (event) {
+      pressed = event.target
+    })
+
     document.addEventListener('click', function (event) {
       // <button data-sidebar-toggle aria-controls="app-sidebar">: Basecoat's
       // sidebar script gives the sidebar a toggle() but leaves calling it to us
@@ -78,6 +89,19 @@
         var sidebar = document.getElementById(trigger.getAttribute('aria-controls'))
         if (sidebar && typeof sidebar.toggle === 'function') sidebar.toggle()
       }
+      var opener = event.target.closest('[data-dialog-open]')
+      if (opener) {
+        var dialog = document.getElementById(opener.getAttribute('data-dialog-open'))
+        if (dialog && typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal()
+      }
+      var closer = event.target.closest('[data-dialog-close]')
+      if (closer) {
+        var parent = closer.closest('dialog')
+        if (parent) parent.close()
+      }
+      // A click on the <dialog> itself is a click on its backdrop
+      // (and so was the press, or it is the end of a drag that began inside)
+      if (event.target === pressed && pressed.matches('dialog[closedby="any"]') && pressed.open) pressed.close()
       var option = event.target.closest('[data-theme-option]')
       if (option) {
         event.preventDefault()
