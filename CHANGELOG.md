@@ -3,6 +3,31 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.4.0 (2026-12-24)
+
+Apps without React no longer install React. Also a chart color fix and
+button tabs.
+
+- **Changed, React apps:** `react`, `react-dom`, `react-router-dom`,
+  `lucide-react`, `sonner`, `tw-animate-css`, `radix-ui`, `cmdk` and
+  `@tanstack/react-table` are now optional peer dependencies, so `npm install`
+  no longer adds them. `radix-ui`, `cmdk` and `@tanstack/react-table` used to
+  come with wise-ui; add `radix-ui` to the app, `cmdk` if it uses `CommandMenu`,
+  and `@tanstack/react-table` if it uses `DataTable`. The README lists the full
+  set.
+- Apps that use only `theme.css` and `html/` install about 80 fewer packages:
+  wise-ui now brings only `cn` and `class-variance-authority`.
+- `tailwindcss` is still a required peer dependency.
+- **Changed:** `--chart-1` is the accent (`--brand`) in light mode. It was the
+  dark-mode accent in both modes, so the first chart color did not match
+  buttons and links in light mode. Charts that use `chart-1` change color in
+  light mode when an app upgrades (Doris's dashboard charts do). Dark mode is
+  unchanged.
+- New, plain HTML: `nav.tabs > button`, tabs that are buttons, for HTMX or a
+  script. Same look as Basecoat's link tabs; `aria-current="true"` marks the
+  current one.
+- README: how to remove the padding Basecoat puts inside a dialog.
+
 ## 0.3.0 (2026-12-24)
 
 Additions asked for by the apps that moved to 0.2.0. Nothing was removed or

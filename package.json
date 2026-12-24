@@ -1,6 +1,6 @@
 {
   "name": "wise-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shared theme, layout and sign-in page for admin dashboards: shadcn/ui and React 19, or plain HTML, on Tailwind 4",
   "license": "MIT",
   "author": "Joshua Wise",
@@ -33,15 +33,15 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
-    "cmdk": "^1.1.1",
-    "cn": "^0.5.2",
-    "radix-ui": "^1.9.1"
+    "cn": "^0.5.2"
   },
   "peerDependencies": {
     "@react-oauth/google": "^0.13.4",
+    "@tanstack/react-table": "^8.21.3",
+    "cmdk": "^1.1.1",
     "lucide-react": "^1.94.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.1",
@@ -51,6 +51,33 @@
   },
   "peerDependenciesMeta": {
     "@react-oauth/google": {
+      "optional": true
+    },
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "cmdk": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "radix-ui": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "react-router-dom": {
+      "optional": true
+    },
+    "sonner": {
+      "optional": true
+    },
+    "tw-animate-css": {
       "optional": true
     }
   },

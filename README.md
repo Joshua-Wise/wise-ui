@@ -12,12 +12,31 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0"
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
+  "lucide-react": "^1.94.0",
+  "radix-ui": "^1.9.1",
+  "react": "^19.2.0",
+  "react-dom": "^19.2.0",
+  "react-router-dom": "^7.13.1",
+  "sonner": "^2.0.8"
+},
+"devDependencies": {
+  "tailwindcss": "^4.2.1",
+  "tw-animate-css": "^1.5.0"
 }
 ```
 
-`npm install` adds the peer dependencies too. `@react-oauth/google` is optional:
-install it only if you use the Google button.
+List the React packages in the app: since 0.4.0 they are optional peer
+dependencies, so `npm install` no longer adds them for you (apps without React
+then install none of them). Three more are needed only for one piece each:
+
+| Package | Needed for |
+| --- | --- |
+| `cmdk` | `CommandMenu`, `components/ui/command` |
+| `@tanstack/react-table` | `DataTable` |
+| `@react-oauth/google` | `GoogleSignInButton` |
+
+A missing one shows up as a build error naming the package.
 
 In the app's stylesheet (`src/index.css`):
 
@@ -157,11 +176,12 @@ HTML, MIT). [`html/example.html`](html/example.html) and [`example-sign-in.html`
 
 ### Install
 
-Pin a tag, and add Tailwind and Basecoat:
+Pin a tag, and add Tailwind and Basecoat. Nothing else is needed: React and the
+other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.0",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -341,6 +361,17 @@ one. `data-variant="line"` on the `<nav>` gives the underlined kind.
 </nav>
 ```
 
+Tabs can be buttons too, for HTMX (`hx-get`) or a script. They look the same;
+mark the current one with `aria-current="true"`, from the server or by moving
+the attribute when a tab is clicked.
+
+```html
+<nav class="tabs" data-variant="line" aria-label="Period">
+  <button type="button" hx-get="/stats?period=day" hx-target="#stats" aria-current="true">Day</button>
+  <button type="button" hx-get="/stats?period=week" hx-target="#stats">Week</button>
+</nav>
+```
+
 ### Dialogs
 
 Basecoat styles a native `<dialog class="dialog">`. `wise-ui.js` opens and
@@ -365,6 +396,11 @@ Add `closedby="any"` to also close on a click outside the box.
   </div>
 </dialog>
 ```
+
+Basecoat gives the box inside the dialog (the `<div>` above) padding (`p-6`), a
+gap between its children (`gap-6`) and a width (`sm:max-w-md`). For content
+that brings its own frame, such as a card or a full-width table, add
+`p-0 gap-0` to that `<div>`, and `sm:max-w-lg` or wider if it needs the room.
 
 ### Forms
 
@@ -399,7 +435,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.3.0/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.4.0/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
