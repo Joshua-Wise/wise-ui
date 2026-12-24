@@ -361,6 +361,17 @@ one. `data-variant="line"` on the `<nav>` gives the underlined kind.
 </nav>
 ```
 
+Tabs can be buttons too, for HTMX (`hx-get`) or a script. They look the same;
+mark the current one with `aria-current="true"`, from the server or by moving
+the attribute when a tab is clicked.
+
+```html
+<nav class="tabs" data-variant="line" aria-label="Period">
+  <button type="button" hx-get="/stats?period=day" hx-target="#stats" aria-current="true">Day</button>
+  <button type="button" hx-get="/stats?period=week" hx-target="#stats">Week</button>
+</nav>
+```
+
 ### Dialogs
 
 Basecoat styles a native `<dialog class="dialog">`. `wise-ui.js` opens and
@@ -385,6 +396,11 @@ Add `closedby="any"` to also close on a click outside the box.
   </div>
 </dialog>
 ```
+
+Basecoat gives the box inside the dialog (the `<div>` above) padding (`p-6`), a
+gap between its children (`gap-6`) and a width (`sm:max-w-md`). For content
+that brings its own frame, such as a card or a full-width table, add
+`p-0 gap-0` to that `<div>`, and `sm:max-w-lg` or wider if it needs the room.
 
 ### Forms
 
