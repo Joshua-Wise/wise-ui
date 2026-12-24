@@ -3,6 +3,29 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.3.0 (2026-12-24)
+
+Additions asked for by the apps that moved to 0.2.0. Nothing was removed or
+changed, so apps on 0.2.0 can upgrade without changes.
+
+React:
+
+- New shadcn/ui components: `checkbox`, `label`, `native-select`, `popover`,
+  `switch`, `tabs`, `textarea`.
+- New: `GoogleSignInLink`, "Sign in with Google" as a link, for apps whose
+  server runs the OAuth redirect.
+
+Plain HTML:
+
+- New: `wise-alert` with `data-status`, for success, warning, info and
+  destructive alerts on Basecoat's `.alert`.
+- New: `wise-stat`, a stat tile with a label, a number, a hint and an icon.
+- New: `wise-ui.js` opens and closes `<dialog>` from `data-dialog-open` and
+  `data-dialog-close`, and closes a `closedby="any"` dialog on a click outside.
+- New: `wise-google-mark`, for Google's "G" in a sign-in link.
+- README: link tabs with Basecoat's `nav.tabs`, dialogs, and a note on
+  full-width selects. The example pages show all of these.
+
 ## 0.2.0 (2026-12-23)
 
 Adds the plain-HTML version, for server-rendered apps on Tailwind and

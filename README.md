@@ -12,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.2.0"
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0"
 }
 ```
 
@@ -71,8 +71,8 @@ export default defineAppConfig({
 | `wise-ui/layout/PageHeader` | `PageHeader` (default), `Page` |
 | `wise-ui/layout/CommandMenu` | `CommandMenu` (default, Cmd/Ctrl+K), `SearchButton` |
 | `wise-ui/layout/*` | `BrandMark`, `ConfirmDialog`, `DataTable`, `SearchInput`, `SectionCard`, `StatusBadge`, `ThemeToggle`, `UserMenu` (all default exports) |
-| `wise-ui/auth/*` | `AuthLayout`, `GoogleSignInButton` (default exports) |
-| `wise-ui/components/ui/*` | shadcn/ui: badge, button, card, command, dialog, dropdown-menu, input, select, separator, sheet, sidebar, skeleton, sonner, table, tooltip |
+| `wise-ui/auth/*` | `AuthLayout`, `GoogleSignInButton`, `GoogleSignInLink` (default exports) |
+| `wise-ui/components/ui/*` | shadcn/ui: badge, button, card, checkbox, command, dialog, dropdown-menu, input, label, native-select, popover, select, separator, sheet, sidebar, skeleton, sonner, switch, table, tabs, textarea, tooltip |
 | `wise-ui/hooks/use-mobile` | `useIsMobile` |
 
 ## App config
@@ -138,6 +138,16 @@ shows a white box on dark pages. It needs a `GoogleOAuthProvider` above it.
 </AuthLayout>
 ```
 
+`GoogleSignInLink` (`href`) is for apps whose server runs the OAuth redirect:
+a link styled as a button, with Google's mark. It needs no provider and no
+`@react-oauth/google`.
+
+```jsx
+<AuthLayout>
+  <GoogleSignInLink href={`/api/auth/login?next=${encodeURIComponent(next)}`} />
+</AuthLayout>
+```
+
 ## Apps without React
 
 For server-rendered apps (Jinja, Go templates, Fastify + HTMX). The `html/`
@@ -151,7 +161,7 @@ Pin a tag, and add Tailwind and Basecoat:
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.2.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.3.0",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -266,6 +276,8 @@ On phones the sidebar is a drawer, hidden until `sidebar.min.js` runs.
 | `wise-page`, `wise-page-header` | `PageLayout`, `PageHeader` |
 | `wise-section-card` | `SectionCard` |
 | `wise-status` + `data-status="success\|warning\|destructive\|info"` | `StatusBadge` |
+| `alert wise-alert` + `data-status` | none: an alert tinted by meaning |
+| `wise-stat`, `wise-stat-label`, `-value`, `-hint`, `-icon` | none: a stat tile |
 | `wise-user`, `wise-avatar` | `UserMenu` trigger |
 | `auth-layout wise-auth` and friends | `AuthLayout` |
 
@@ -291,6 +303,74 @@ after a pick, and opening one menu closes the others.
 open below and to the left; `data-side="top"` and `data-align="start"` change
 that (the user menu at the foot of the sidebar uses `data-side="top"`).
 
+### Alerts, stat tiles, tabs
+
+Basecoat's `.alert` is neutral or destructive. Add `wise-alert` and a
+`data-status` for the other meanings; the whole alert takes the color.
+
+```html
+<div class="alert wise-alert" data-status="success">
+  <svg><!-- Lucide icon, optional --></svg>
+  <h2>Saved</h2>
+  <section>The new settings are live.</section>
+</div>
+```
+
+A stat tile. The hint and the icon are optional; the icon's `data-status` is
+`success`, `warning`, `destructive`, `info` or `primary` (the accent).
+
+```html
+<div class="wise-stat">
+  <div>
+    <p class="wise-stat-label">Servers</p>
+    <strong class="wise-stat-value">5</strong>
+    <p class="wise-stat-hint">2 added this month</p>
+  </div>
+  <span class="wise-stat-icon" data-status="primary"><svg>…</svg></span>
+</div>
+```
+
+For tabs that are links (filters, HTMX tabs, pages), use Basecoat's
+`nav.tabs`. It needs no script, and `aria-current="page"` marks the current
+one. `data-variant="line"` on the `<nav>` gives the underlined kind.
+
+```html
+<nav class="tabs" aria-label="Server filter">
+  <a href="?role=all" aria-current="page">All</a>
+  <a href="?role=web">Web</a>
+</nav>
+```
+
+### Dialogs
+
+Basecoat styles a native `<dialog class="dialog">`. `wise-ui.js` opens and
+closes it from markup, so a page under a strict CSP needs no inline handlers:
+`data-dialog-open="ID"` on a button opens that dialog as a modal, and
+`data-dialog-close` closes the dialog the button is in. Escape closes it too.
+Add `closedby="any"` to also close on a click outside the box.
+
+```html
+<button class="btn" data-variant="destructive" data-dialog-open="delete-dialog">Delete</button>
+
+<dialog class="dialog" id="delete-dialog" closedby="any" aria-labelledby="delete-title">
+  <div>
+    <header>
+      <h2 id="delete-title">Delete backup-01?</h2>
+      <p>This can't be undone.</p>
+    </header>
+    <footer>
+      <button type="button" class="btn" data-variant="outline" data-dialog-close>Cancel</button>
+      <form method="post" action="/servers/backup-01/delete"><button class="btn" data-variant="destructive">Delete</button></form>
+    </footer>
+  </div>
+</dialog>
+```
+
+### Forms
+
+Basecoat's `select` is as wide as its content, also inside a `.field`. Add
+`w-full` to make it match the inputs around it.
+
 ### Sign-in page
 
 ```html
@@ -300,19 +380,26 @@ that (the user menu at the foot of the sidebar uses `data-side="top"`).
     <h1>Example App</h1>
     <p>Sign in to continue.</p>
     <div class="wise-auth-body">
-      <a class="btn" data-variant="outline" data-size="lg" href="/auth/google">Sign in with Google</a>
+      <a class="btn w-full" data-variant="outline" data-size="lg" href="/auth/google">
+        <svg class="wise-google-mark" viewBox="0 0 48 48" aria-hidden="true"><!-- Google's "G" --></svg>
+        Sign in with Google
+      </a>
     </div>
   </div>
   <p class="wise-auth-footer">v1.0.0</p>
 </div>
 ```
 
+Google's "G" is a brand mark, so it is not in Lucide and keeps its own colors.
+Copy the `<svg class="wise-google-mark">` from
+[`example-sign-in.html`](html/example-sign-in.html).
+
 ### Only the colors
 
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.2.0/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.3.0/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
