@@ -165,13 +165,20 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground outline-none [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE
             }
           }
           side={side}
+          // Focus the drawer itself when it opens. By default Radix focuses the
+          // first control that isn't a link, which is the sign-out button in
+          // the footer, and Enter or Space would then sign the user out.
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            event.currentTarget.focus()
+          }}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Sidebar</SheetTitle>
