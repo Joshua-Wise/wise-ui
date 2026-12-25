@@ -11,6 +11,9 @@ Sign-out is one click.
   the name, the email under it, and a sign-out icon button that calls
   `onSignOut`. Same props, so apps need no code changes. With the sidebar
   collapsed to icons only the sign-out button shows, with a tooltip.
+- **Changed, React:** when the phone drawer opens, focus goes to the drawer
+  itself. It used to go to the first button inside, which would now be
+  sign-out.
 - **Changed, plain HTML:** the user row is a `<div class="wise-user">` with
   `wise-user-text` and a `wise-sign-out` link or form button, in place of the
   `<details>` menu. The README has the new markup. The old markup still works
