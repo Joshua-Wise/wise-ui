@@ -12,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.1",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.5.0",
   "lucide-react": "^1.94.0",
   "radix-ui": "^1.9.1",
   "react": "^19.2.0",
@@ -181,7 +181,7 @@ other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.4.1",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.5.0",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -266,7 +266,7 @@ its margin.
         </ul>
       </div>
     </section>
-    <footer><!-- user menu --></footer>
+    <footer><!-- the user and sign-out --></footer>
   </nav>
 </aside>
 <div>
@@ -298,7 +298,7 @@ On phones the sidebar is a drawer, hidden until `sidebar.min.js` runs.
 | `wise-status` + `data-status="success\|warning\|destructive\|info"` | `StatusBadge` |
 | `alert wise-alert` + `data-status` | none: an alert tinted by meaning |
 | `wise-stat`, `wise-stat-label`, `-value`, `-hint`, `-icon` | none: a stat tile |
-| `wise-user`, `wise-avatar` | `UserMenu` trigger |
+| `wise-user`, `wise-user-text`, `wise-sign-out`, `wise-avatar` | `UserMenu` |
 | `auth-layout wise-auth` and friends | `AuthLayout` |
 
 ### Menus
@@ -321,7 +321,40 @@ after a pick, and opening one menu closes the others.
 `data-theme-option` buttons save the choice, set the `dark` class and
 `aria-checked`, and follow the system while the choice is `system`. Panels
 open below and to the left; `data-side="top"` and `data-align="start"` change
-that (the user menu at the foot of the sidebar uses `data-side="top"`).
+that.
+
+### The user and sign-out
+
+At the foot of the sidebar: avatar, name, email and a sign-out icon. One click
+signs out; there is no menu. The second line of `wise-user-text` is optional.
+
+```html
+<footer>
+  <div class="wise-user">
+    <span class="wise-avatar">AR</span>
+    <span class="wise-user-text">
+      <span>Alex Rivera</span>
+      <span>alex@example.com</span>
+    </span>
+    <a class="wise-sign-out" href="/logout" aria-label="Sign out" data-tooltip="Sign out" data-align="end">
+      <svg><!-- Lucide log-out --></svg>
+    </a>
+  </div>
+</footer>
+```
+
+To sign out with a POST, use a form in place of the link:
+
+```html
+<form method="post" action="/logout">
+  <button class="wise-sign-out" aria-label="Sign out" data-tooltip="Sign out" data-align="end"><svg>…</svg></button>
+</form>
+```
+
+Before 0.5.0 this was a menu. To upgrade, replace the whole
+`<details class="wise-menu" data-menu>` in the sidebar footer, the one whose
+`<summary>` has `wise-user`, with the `<div class="wise-user">` above. The old
+markup keeps working and looking the same until you do.
 
 ### Alerts, stat tiles, tabs
 
@@ -435,7 +468,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.4.1/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.5.0/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there

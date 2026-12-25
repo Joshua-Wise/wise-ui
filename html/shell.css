@@ -167,9 +167,39 @@
     }
   }
 
-  /* The signed-in user, at the bottom of the sidebar */
+  /* The signed-in user, at the bottom of the sidebar: avatar, name and email,
+     and a sign-out link or button. */
   .wise-user {
-    @apply flex h-12 w-full cursor-default items-center gap-2 rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0;
+    @apply flex h-12 w-full items-center gap-2 rounded-md p-2 text-left text-sm;
+
+    & > form {
+      @apply flex shrink-0;
+    }
+  }
+
+  /* Before 0.5.0 the user row was the <summary> of a menu. Still styled. */
+  summary.wise-user {
+    @apply cursor-default outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0;
+  }
+
+  .wise-user-text {
+    @apply grid min-w-0 flex-1 leading-tight;
+
+    & > * {
+      @apply truncate;
+    }
+
+    & > :first-child {
+      @apply font-medium;
+    }
+
+    & > :nth-child(2) {
+      @apply text-xs font-normal text-muted-foreground;
+    }
+  }
+
+  .wise-sign-out {
+    @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0;
   }
 
   .wise-avatar {

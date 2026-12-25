@@ -3,6 +3,19 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.5.0 (2026-12-24)
+
+Sign-out is one click.
+
+- **Changed, React:** `UserMenu` is no longer a dropdown. It shows the avatar,
+  the name, the email under it, and a sign-out icon button that calls
+  `onSignOut`. Same props, so apps need no code changes. With the sidebar
+  collapsed to icons only the sign-out button shows, with a tooltip.
+- **Changed, plain HTML:** the user row is a `<div class="wise-user">` with
+  `wise-user-text` and a `wise-sign-out` link or form button, in place of the
+  `<details>` menu. The README has the new markup. The old markup still works
+  and looks as before, so apps can upgrade the pin first and the markup after.
+
 ## 0.4.1 (2026-12-24)
 
 - **Changed, plain HTML:** dialog titles are larger and bolder (`text-lg`,
