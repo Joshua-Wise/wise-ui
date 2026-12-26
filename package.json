@@ -1,6 +1,6 @@
 {
   "name": "wise-ui",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Shared theme, layout and sign-in page for admin dashboards: shadcn/ui and React 19, or plain HTML, on Tailwind 4",
   "license": "MIT",
   "author": "Joshua Wise",
