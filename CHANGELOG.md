@@ -3,6 +3,15 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.6.0 (2026-12-25)
+
+Additions only; apps on 0.5.1 can upgrade without changes.
+
+- New, React: `Alert`, a message tinted by `status`, with an optional icon and
+  title. It matches the plain-HTML `wise-alert`.
+- New, React: `StatTile`, a label, a number, an optional hint and an optional
+  tinted icon. It matches the plain-HTML `wise-stat`.
+
 ## 0.5.1 (2026-12-25)
 
 - **Changed, React:** with the sidebar collapsed to icons, the sign-out button
