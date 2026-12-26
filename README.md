@@ -12,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.5.1",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.0",
   "lucide-react": "^1.94.0",
   "radix-ui": "^1.9.1",
   "react": "^19.2.0",
@@ -89,10 +89,35 @@ export default defineAppConfig({
 | `wise-ui/layout/AppShell` | Sidebar, header and page frame. Its props are described in the file |
 | `wise-ui/layout/PageHeader` | `PageHeader` (default), `Page` |
 | `wise-ui/layout/CommandMenu` | `CommandMenu` (default, Cmd/Ctrl+K), `SearchButton` |
-| `wise-ui/layout/*` | `BrandMark`, `ConfirmDialog`, `DataTable`, `SearchInput`, `SectionCard`, `StatusBadge`, `ThemeToggle`, `UserMenu` (all default exports) |
+| `wise-ui/layout/*` | `Alert`, `BrandMark`, `ConfirmDialog`, `DataTable`, `SearchInput`, `SectionCard`, `StatTile`, `StatusBadge`, `ThemeToggle`, `UserMenu` (all default exports) |
 | `wise-ui/auth/*` | `AuthLayout`, `GoogleSignInButton`, `GoogleSignInLink` (default exports) |
 | `wise-ui/components/ui/*` | shadcn/ui: badge, button, card, checkbox, command, dialog, dropdown-menu, input, label, native-select, popover, select, separator, sheet, sidebar, skeleton, sonner, switch, table, tabs, textarea, tooltip |
 | `wise-ui/hooks/use-mobile` | `useIsMobile` |
+
+## Alerts and stat tiles
+
+`Alert` is a message in a box. `status` is `success`, `warning`, `destructive`
+or `info`, the same words as `StatusBadge`; without one it is a plain card.
+`icon` (a Lucide component) and `title` are optional. A destructive alert has
+`role="alert"`, the others `role="status"`.
+
+```jsx
+import Alert from 'wise-ui/layout/Alert'
+
+<Alert status="warning" icon={TriangleAlertIcon} title="db-01 is at 85% disk">
+  Free some space before the next backup.
+</Alert>
+```
+
+`StatTile` is one number on a card. `hint` is text or any node, such as a
+trend; `icon` and its `status` tint (the four above, or `primary` for the
+accent) are optional.
+
+```jsx
+import StatTile from 'wise-ui/layout/StatTile'
+
+<StatTile label="Servers" value={5} hint="2 added this month" icon={ServerIcon} status="primary" />
+```
 
 ## App config
 
@@ -181,7 +206,7 @@ other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.5.1",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.0",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -296,8 +321,8 @@ On phones the sidebar is a drawer, hidden until `sidebar.min.js` runs.
 | `wise-page`, `wise-page-header` | `PageLayout`, `PageHeader` |
 | `wise-section-card` | `SectionCard` |
 | `wise-status` + `data-status="success\|warning\|destructive\|info"` | `StatusBadge` |
-| `alert wise-alert` + `data-status` | none: an alert tinted by meaning |
-| `wise-stat`, `wise-stat-label`, `-value`, `-hint`, `-icon` | none: a stat tile |
+| `alert wise-alert` + `data-status` | `Alert` |
+| `wise-stat`, `wise-stat-label`, `-value`, `-hint`, `-icon` | `StatTile` |
 | `wise-user`, `wise-user-text`, `wise-sign-out`, `wise-avatar` | `UserMenu` |
 | `auth-layout wise-auth` and friends | `AuthLayout` |
 
@@ -468,7 +493,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.5.1/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.6.0/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
