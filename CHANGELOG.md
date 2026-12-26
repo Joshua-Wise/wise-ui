@@ -11,6 +11,9 @@ Additions only; apps on 0.5.1 can upgrade without changes.
   title. It matches the plain-HTML `wise-alert`.
 - New, React: `StatTile`, a label, a number, an optional hint and an optional
   tinted icon. It matches the plain-HTML `wise-stat`.
+- New, React: `SectionCard` takes `padCells={false}` to leave the cells of the
+  tables inside it alone, for a table with its own cell padding such as a
+  calendar grid. The default is unchanged.
 
 ## 0.5.1 (2026-12-25)
 
