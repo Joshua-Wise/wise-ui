@@ -3,6 +3,15 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.5.1 (2026-12-25)
+
+- **Changed, React:** with the sidebar collapsed to icons, the sign-out button
+  shows the user's avatar and turns into the sign-out icon on hover and on
+  keyboard focus. Its label and tooltip name the user. One click still signs
+  out. On a touch screen it shows the sign-out icon all the time, and with
+  reduced motion the swap is instant. The expanded row and the props are
+  unchanged.
+
 ## 0.5.0 (2026-12-24)
 
 Sign-out is one click.
