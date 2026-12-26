@@ -3,6 +3,13 @@
 Versions follow [semver](https://semver.org): removing or changing a prop,
 export or CSS variable is a major version (a minor one while on 0.x).
 
+## 0.6.1 (2026-12-25)
+
+- New: TypeScript declarations for every React export (`config`, `hooks/*`,
+  `auth/*`, `layout/*`, `components/ui/*`). TypeScript apps can delete their
+  local `wise-ui` shim. Nothing changes for JavaScript and plain-HTML apps:
+  the declarations are `.d.ts` files beside the source, with no build step.
+
 ## 0.6.0 (2026-12-25)
 
 Additions only; apps on 0.5.1 can upgrade without changes.

@@ -12,7 +12,7 @@ For a Vite app with `@vitejs/plugin-react` and `@tailwindcss/vite`. Pin a tag:
 
 ```json
 "dependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.1",
   "lucide-react": "^1.94.0",
   "radix-ui": "^1.9.1",
   "react": "^19.2.0",
@@ -93,6 +93,22 @@ export default defineAppConfig({
 | `wise-ui/auth/*` | `AuthLayout`, `GoogleSignInButton`, `GoogleSignInLink` (default exports) |
 | `wise-ui/components/ui/*` | shadcn/ui: badge, button, card, checkbox, command, dialog, dropdown-menu, input, label, native-select, popover, select, separator, sheet, sidebar, skeleton, sonner, switch, table, tabs, textarea, tooltip |
 | `wise-ui/hooks/use-mobile` | `useIsMobile` |
+
+## TypeScript
+
+Every import has type declarations, so a TypeScript app needs no shim. They
+are plain `.d.ts` files next to the source, found through `exports`; there is
+no build step, and JavaScript apps are unaffected. Set `moduleResolution` to
+`bundler` (Vite's default template does).
+
+```ts
+import type { AppConfig } from 'wise-ui/config'
+import type { NavGroup } from 'wise-ui/layout/AppShell'
+import type { ButtonProps } from 'wise-ui/components/ui/button'
+```
+
+Components built on Radix, cmdk, sonner or TanStack Table take their props
+from those packages' own types.
 
 ## Alerts and stat tiles
 
@@ -206,7 +222,7 @@ other packages the React components use are optional, and npm leaves them out.
 
 ```json
 "devDependencies": {
-  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.0",
+  "wise-ui": "github:Joshua-Wise/wise-ui#v0.6.1",
   "basecoat-css": "^1.5.1",
   "tailwindcss": "^4.3.5",
   "@tailwindcss/cli": "^4.3.5"
@@ -493,7 +509,7 @@ Copy the `<svg class="wise-google-mark">` from
 `theme.css` also loads straight from a CDN, with no build:
 
 ```
-https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.6.0/theme.css
+https://cdn.jsdelivr.net/gh/Joshua-Wise/wise-ui@v0.6.1/theme.css
 ```
 
 Only the colors and radius load: browsers ignore the Tailwind parts, so there
@@ -504,6 +520,9 @@ are no `bg-card` style classes, and body colors have to come from your own CSS.
 - Run `npm run lint`, then try the change in an app: `npm pack` here, and
   `npm install ../wise-ui/wise-ui-<version>.tgz` there.
 - Imports inside the package are relative; it has no `@` alias.
+- A change to a component's props or exports needs the same change in its
+  `.d.ts`, and a new export needs a line in `test/types/exports.tsx`.
+  `npm run lint` type-checks that file in strict mode.
 - Don't add `build`, `install` or `prepare` scripts. npm would then clone the
   repo and install its dev dependencies in every app.
 - No organization names, addresses or hostnames: the repo is public.
